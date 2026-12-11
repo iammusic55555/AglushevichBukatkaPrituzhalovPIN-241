@@ -49,9 +49,12 @@ def load_to_raw(url, filename, dataset_slug, s3_conn_id, logical_date):
 
 with DAG(
        dag_id="ingest_raw",
-       start_date=datetime(2026, 1, 1),
-       schedule=None,
-       catchup=False,
+       start_date=datetime(2026, 10, 23),
+       end_date=datetime(2026, 10, 23),
+       schedule="@daily",
+       catchup=True,
+       max_active_runs=1,
+       tags=["raw"],
    ) as dag:
        wait_for_primary_source = HttpSensor(
            task_id="wait_for_primary_source",

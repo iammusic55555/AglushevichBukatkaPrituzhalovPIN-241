@@ -11,7 +11,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY}
     AIRFLOW_CONN_S3_CONN: ${AIRFLOW_CONN_S3_CONN}
     AIRFLOW_CONN_SOURCE_HTTP_CONN: ${AIRFLOW_CONN_SOURCE_HTTP_CONN}
-    # Нужны будущим dbt-задачам, запускаемым внутри сети Compose.
+    # Настройки S3 для dbt внутри сети Compose.
     S3_ENDPOINT: seaweedfs:8333
     S3_ACCESS_KEY: ${S3_ACCESS_KEY}
     S3_SECRET_KEY: ${S3_SECRET_KEY}

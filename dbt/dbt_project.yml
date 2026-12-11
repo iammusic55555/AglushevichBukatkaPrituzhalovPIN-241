@@ -15,13 +15,26 @@ clean-targets: ["target", "dbt_packages", "logs"]
 on-run-start:
   - "{{ register_upstream_external_models() }}"
 
+vars:
+  min_observations: 20
+
 models:
   itad_labs:
     staging:
       +tags: ["staging"]
       +materialized: external
       +format: parquet
+      +docs:
+        node_color: "#4E6D5B"
     marts:
       +tags: ["mart"]
       +materialized: external
       +format: parquet
+    metrics:
+      +tags: ["mart"]
+      +materialized: external
+      +format: parquet
+
+data_tests:
+  +docs:
+    node_color: "#808080"

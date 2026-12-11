@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: checked_listings
+    description: Подготовленные поля и результаты правил качества ЛР № 3.
+  - name: staging
+    description: Объявления, которые прошли критические правила ЛР № 3.
+  - name: quarantine
+    description: Исключенные исходные записи с причинами исключения.
+  - name: listings
+    description: Одна строка на объявление в витрине ЛР № 4.
+    columns:
+      - name: id
+        data_tests: [not_null, unique]
+  - name: analysis_base
+    description: Объявления с пригодными ценами и календарными значениями для расчета.
+  - name: overall_metrics
+    description: Итоги по всем объявлениям снимка.
+  - name: district_metrics
+    description: Метрики по району и доля его объявлений во всем снимке.
+  - name: segment_metrics
+    description: Метрики по району и типу жилья.
+  - name: distribution_values
+    description: Отдельные пригодные цены для гистограммы ЛР № 7.

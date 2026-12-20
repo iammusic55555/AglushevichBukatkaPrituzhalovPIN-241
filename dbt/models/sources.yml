@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Неизменяемый снимок объявлений Airbnb Amsterdam за июнь 2026 года.
+    tables:
+      - name: airbnb_amsterdam_listings
+        tags: [raw]
+        description: CSV со всеми объявлениями исходного снимка.
+        config:
+          meta:
+            external_location: >-
+              read_csv_auto('s3://raw/airbnb_amsterdam_listings/ingested_on={{ var("source_ingested_on") }}/listings.csv.gz',
+              header=true, all_varchar=true, hive_partitioning=false, sample_size=-1, parallel=false)
